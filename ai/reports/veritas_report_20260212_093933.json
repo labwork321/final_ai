@@ -1,0 +1,239 @@
+{
+    "system": "Veritas X",
+    "version": "1.0.0",
+    "timestamp": "2026-02-12 09:39:33.294183",
+    "model_metadata": {
+        "core_model": "VeritasCNN v2.3",
+        "validation_accuracy": "92.3%",
+        "dataset": "FaceForensics++"
+    },
+    "subjects": {
+        "1": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 72.00000000000001
+        },
+        "2": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 48.0
+        },
+        "3": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 84.00000000000001
+        },
+        "4": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "5": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "6": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "7": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "8": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 48.0
+        },
+        "9": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.6899999999999997,
+            "avg_bpm": 84.00000000000001
+        },
+        "10": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 50.46728971962617
+        },
+        "11": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 78.26086956521739
+        },
+        "12": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.7500000000000002,
+            "avg_bpm": 52.94117647058823
+        },
+        "13": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.6000000000000001,
+            "avg_bpm": 116.12903225806453
+        },
+        "14": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "15": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "16": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "17": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "18": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "19": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "20": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "21": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 48.0
+        },
+        "22": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.24999999999999983,
+            "avg_bpm": 160.0
+        },
+        "23": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "24": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 48.0
+        },
+        "25": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.049999999999999406,
+            "avg_bpm": 60.0
+        },
+        "26": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.01,
+            "avg_bpm": 168.00000000000003
+        },
+        "27": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 108.0
+        },
+        "28": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "29": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.95,
+            "avg_bpm": 128.57142857142856
+        },
+        "30": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 64.28571428571428
+        },
+        "31": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "32": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "33": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "34": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "35": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "36": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "37": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 86.53846153846152
+        },
+        "38": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "39": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "40": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.9100000000000004,
+            "avg_bpm": 45.0
+        },
+        "41": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "42": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "43": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "44": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "45": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        }
+    },
+    "audio_analysis": null,
+    "image_analysis": null
+}

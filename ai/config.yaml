@@ -1,0 +1,79 @@
+# Veritas X v5.0 Configuration
+
+system:
+  gpu_enabled: true
+  mixed_precision: true
+  batch_size: 1
+  num_workers: 0
+
+modules:
+  visual:
+    enabled: true
+    models:
+      [
+        "efficientnetv2_rw_s",
+        "swin_tiny_patch4_window7_224",
+        "xception",
+        "coatnet_0_rw_224",
+        "mobilenetv3_large_100",
+        "resnet50",
+        "efficientnet_b3",
+        "vit_base_patch16_224",
+      ]
+    weights:
+      efficientnetv2_rw_s: "weights/effv2_s_deepfake.pth"
+      swin_tiny_patch4_window7_224: "weights/swin_tiny_deepfake.pth"
+      xception: "weights/xception_deepfake.pth"
+      coatnet_0_rw_224: "weights/coatnet_deepfake.pth"
+      mobilenetv3_large_100: "weights/mobilenet_deepfake.pth"
+      resnet50: "weights/resnet50_deepfake.pth"
+      efficientnet_b3: "weights/effnet_b3_deepfake.pth"
+      vit_base_patch16_224: "weights/vit_base_deepfake.pth"
+
+  physio:
+    enabled: true
+    method: "pos" # Plane-Orthogonal-to-Skin
+    fs: 30
+    window_size: 300 # frames
+    bandpass: [0.7, 4.0]
+
+  biomech:
+    enabled: true
+    method: "mediapipe_pose"
+    smoothing: 5
+
+  frequency:
+    enabled: true
+    fft_threshold: 0.8
+    dct_threshold: 0.7
+    physics_threshold: 0.3
+
+  anatomy:
+    enabled: true
+    hand_threshold: 0.01
+    eye_variance_threshold: 1e-5
+
+  audio:
+    enabled: true
+    model: "spectral" # Options: wav2vec2, spectral
+
+  temporal:
+    enabled: true
+    window: 30
+    method: "sliding_window"
+
+  resemble_ai:
+    enabled: false
+    api_key: "YOUR_API_KEY_HERE"
+    model_types: ["audio", "talking_head"]
+    callback_url: ""
+
+fusion:
+  method: "bayesian" # Options: weighted, bayesian
+  weights:
+    visual: 0.50
+    frequency: 0.20
+    temporal: 0.15
+    audio: 0.10
+    physio: 0.03 # Lowered due to noise sensitivity
+    biomech: 0.02 # Lowered due to strictness

@@ -1,0 +1,79 @@
+{
+    "system": "Veritas X",
+    "version": "1.0.0",
+    "timestamp": "2026-02-11 22:28:58.616074",
+    "model_metadata": {
+        "core_model": "VeritasCNN v2.3",
+        "validation_accuracy": "92.3%",
+        "dataset": "FaceForensics++"
+    },
+    "subjects": {
+        "1": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 48.0
+        },
+        "2": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 49.31506849315069
+        },
+        "3": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 48.0
+        },
+        "4": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "5": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "6": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "7": {
+            "verdict": "AUTHENTIC",
+            "probability_real": 0.99,
+            "avg_bpm": 42.85714285714286
+        },
+        "8": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "9": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "10": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "11": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "12": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "13": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        }
+    },
+    "audio_analysis": null,
+    "image_analysis": null
+}

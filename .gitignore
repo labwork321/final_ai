@@ -1,0 +1,18 @@
+# PyTorch Weights (Large Files)
+ai/weights/*.pth
+mesonet_v2.pth
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Local Data/Temp
+temp_uploads/
+temp_stream.mp4
+enhanced_view.jpg
+debug_crop.jpg
+temp_ela.jpg
+
+# OS Files
+.DS_Store
+Thumbs.db

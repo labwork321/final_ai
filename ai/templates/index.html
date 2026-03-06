@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veritas X - Deepfake Intelligence</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #00f0ff;
+        --danger: #ff003c;
+        --safe: #00ff66;
+        --bg-glass: rgba(10, 15, 30, 0.65);
+        --border-glass: rgba(0, 240, 255, 0.2);
+        --text-main: #e0f2fe;
+        --text-muted: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Outfit", sans-serif;
+      }
+
+      body {
+        background-color: #050814;
+        background-image: url("{{ url_for('static', filename='images/bg.png') }}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-x: hidden;
+      }
+
+      /* Subtle overlay to make text pop against background */
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at center,
+          transparent 0%,
+          rgba(5, 8, 20, 0.8) 100%
+        );
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1200px;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        align-items: stretch;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Glassmorphism Panel Base */
+      .glass-panel {
+        background: var(--bg-glass);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border-glass);
+        border-radius: 24px;
+        padding: 2.5rem;
+        box-shadow:
+          0 25px 50px -12px rgba(0, 0, 0, 0.5),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .glass-panel:hover {
+        box-shadow:
+          0 25px 50px -12px rgba(0, 240, 255, 0.1),
+          inset 0 0 0 1px rgba(0, 240, 255, 0.2);
+      }
+
+      /* Header Styles */
+      h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #fff, var(--primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.02em;
+      }
+
+      p.subtitle {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+      }
+
+      /* Upload Area */
+      .upload-area {
+        border: 2px dashed rgba(0, 240, 255, 0.3);
+        border-radius: 16px;
+        padding: 3rem 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: rgba(0, 240, 255, 0.02);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .upload-area:hover,
+      .upload-area.dragover {
+        border-color: var(--primary);
+        background: rgba(0, 240, 255, 0.05);
+        transform: translateY(-2px);
+      }
+
+      .upload-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      #file-input {
+        display: none;
+      }
+
+      /* Custom Button */
+      .cyber-button {
+        background: transparent;
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 1rem 2.5rem;
+        border: 1px solid var(--primary);
+        border-radius: 12px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 1.5rem;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .cyber-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background: var(--primary);
+        z-index: -1;
+        transition: width 0.3s ease;
+      }
+
+      .cyber-button:hover::before {
+        width: 100%;
+      }
+
+      .cyber-button:hover {
+        color: #050814;
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+      }
+
+      .cyber-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      /* Results Panel */
+      .results-panel {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .preview-container {
+        width: 100%;
+        height: 300px;
+        border-radius: 16px;
+        background: rgba(0, 0, 0, 0.5);
+        margin-bottom: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .preview-container img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        display: none;
+      }
+
+      .preview-placeholder {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+      }
+
+      /* Metrics */
+      .metric-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .metric-title {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.5rem;
+      }
+
+      .metric-value {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      .verdict-authentic {
+        color: var(--safe);
+      }
+      .verdict-synthetic {
+        color: var(--danger);
+        text-shadow: 0 0 10px rgba(255, 0, 60, 0.4);
+      }
+
+      /* Progress Bar */
+      .progress-track {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        margin-top: 1rem;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Loader */
+      .loader {
+        display: none;
+        width: 48px;
+        height: 48px;
+        border: 3px solid rgba(0, 240, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: var(--primary);
+        animation: spin 1s ease-in-out infinite;
+        margin: 2rem auto;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Grid specific */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="overlay"></div>
+    <div class="container">
+      <!-- Left Panel: Upload & Controls -->
+      <div class="glass-panel">
+        <h1>Veritas X</h1>
+        <p class="subtitle">Omni-Modal Authenticity Intelligence</p>
+
+        <div
+          class="upload-area"
+          id="drop-zone"
+          onclick="document.getElementById('file-input').click()"
+        >
+          <span class="upload-icon">💠</span>
+          <h3 style="margin-bottom: 0.5rem; font-weight: 600">
+            Upload target media
+          </h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem">
+            Drag & drop or click to browse
+          </p>
+          <p
+            style="
+              color: rgba(255, 255, 255, 0.3);
+              font-size: 0.8rem;
+              margin-top: 1rem;
+            "
+          >
+            Supports JPG, PNG (Max 16MB)
+          </p>
+        </div>
+
+        <form id="upload-form">
+          <input type="file" id="file-input" accept="image/jpeg, image/png" />
+          <button type="submit" class="cyber-button" id="analyze-btn" disabled>
+            Initialize Analysis
+          </button>
+        </form>
+
+        <div class="loader" id="loader"></div>
+        <p
+          id="status-text"
+          style="
+            text-align: center;
+            color: var(--primary);
+            margin-top: 1rem;
+            font-weight: 600;
+            display: none;
+          "
+        >
+          Establishing connection to neural core...
+        </p>
+      </div>
+
+      <!-- Right Panel: Findings -->
+      <div class="glass-panel results-panel">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; font-weight: 600">
+          Forensic Analysis
+        </h2>
+
+        <div class="preview-container">
+          <span class="preview-placeholder" id="preview-text"
+            >Awaiting visual feed...</span
+          >
+          <img id="image-preview" alt="Analysis Target" />
+        </div>
+
+        <div id="results-area" class="hidden">
+          <div class="metric-card">
+            <div class="metric-title">Primary Verdict</div>
+            <div class="metric-value" id="verdict-out">-</div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="metric-card">
+              <div class="metric-title">AI Confidence Score</div>
+              <div class="metric-value">
+                <span id="conf-out" style="color: var(--primary)">0</span
+                ><span style="font-size: 1rem; color: var(--text-muted)"
+                  >%</span
+                >
+              </div>
+              <div class="progress-track">
+                <div
+                  class="progress-fill"
+                  id="conf-bar"
+                  style="background: var(--primary)"
+                ></div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-title">Error Level Metric (ELA)</div>
+              <div
+                class="metric-value"
+                id="ela-out"
+                style="font-size: 1.5rem; color: #fff"
+              >
+                0.00
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error Box -->
+        <div
+          id="error-area"
+          class="metric-card hidden"
+          style="
+            border-color: var(--danger);
+            background: rgba(255, 0, 60, 0.05);
+          "
+        >
+          <div class="metric-title" style="color: var(--danger)">
+            System Error
+          </div>
+          <div style="color: #fff" id="error-text">
+            An unknown error occurred during processing.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const dropZone = document.getElementById("drop-zone");
+      const fileInput = document.getElementById("file-input");
+      const analyzeBtn = document.getElementById("analyze-btn");
+      const imgPreview = document.getElementById("image-preview");
+      const previewText = document.getElementById("preview-text");
+      const form = document.getElementById("upload-form");
+      const loader = document.getElementById("loader");
+      const statusText = document.getElementById("status-text");
+      const resultsArea = document.getElementById("results-area");
+      const errorArea = document.getElementById("error-area");
+
+      // Drag & Drop
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("dragover");
+      });
+
+      dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("dragover");
+      });
+
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+        if (e.dataTransfer.files.length) {
+          fileInput.files = e.dataTransfer.files;
+          handleFileSelect();
+        }
+      });
+
+      fileInput.addEventListener("change", handleFileSelect);
+
+      function handleFileSelect() {
+        if (fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+
+          // Show preview
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            imgPreview.src = e.target.result;
+            imgPreview.style.display = "block";
+            previewText.style.display = "none";
+          };
+          reader.readAsDataURL(file);
+
+          // Update UI
+          dropZone.querySelector("h3").textContent = file.name;
+          dropZone.style.borderColor = "var(--primary)";
+          analyzeBtn.disabled = false;
+
+          // Keep results hidden if user changed file
+          resultsArea.classList.add("hidden");
+          errorArea.classList.add("hidden");
+        }
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const file = fileInput.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append("image", file);
+
+        // UI State variables
+        analyzeBtn.disabled = true;
+        analyzeBtn.style.display = "none";
+        loader.style.display = "block";
+        statusText.style.display = "block";
+        resultsArea.classList.add("hidden");
+        errorArea.classList.add("hidden");
+
+        // Fun facts / Loading texts to show while PyTorch model boots up
+        const statuses = [
+          "Initializing Neural Network...",
+          "Extracting Facial Landmarks...",
+          "Applying Error Level Analysis...",
+          "Running Multi-modal Fusion...",
+        ];
+        let sIdx = 0;
+        const statusInterval = setInterval(() => {
+          statusText.textContent = statuses[sIdx % statuses.length];
+          sIdx++;
+        }, 1000);
+
+        try {
+          const response = await fetch("/analyze", {
+            method: "POST",
+            body: formData,
+          });
+
+          clearInterval(statusInterval);
+
+          const data = await response.json();
+
+          if (!response.ok || data.error) {
+            throw new Error(data.error || "Server responded with an error");
+          }
+
+          // Show Results
+          resultsArea.classList.remove("hidden");
+
+          // Verdict
+          const vOut = document.getElementById("verdict-out");
+          vOut.textContent = data.verdict;
+          if (data.verdict === "AUTHENTIC") {
+            vOut.className = "metric-value verdict-authentic";
+            document.getElementById("conf-bar").style.background =
+              "var(--safe)";
+          } else {
+            vOut.className = "metric-value verdict-synthetic";
+            document.getElementById("conf-bar").style.background =
+              "var(--danger)";
+          }
+
+          // Confidence
+          const confPercent = (data.confidence * 100).toFixed(1);
+          document.getElementById("conf-out").textContent = confPercent;
+          // Animate bar
+          setTimeout(() => {
+            document.getElementById("conf-bar").style.width = `${confPercent}%`;
+          }, 100);
+
+          // ELA
+          document.getElementById("ela-out").textContent = Number(
+            data.ela_metric,
+          ).toFixed(2);
+
+          statusText.textContent = "Analysis Complete.";
+        } catch (error) {
+          clearInterval(statusInterval);
+          errorArea.classList.remove("hidden");
+          document.getElementById("error-text").textContent = error.message;
+          statusText.textContent = "Analysis Failed.";
+        } finally {
+          loader.style.display = "none";
+          analyzeBtn.style.display = "block";
+          analyzeBtn.disabled = false;
+          analyzeBtn.textContent = "Run Another Scan";
+        }
+      });
+    </script>
+  </body>
+</html>

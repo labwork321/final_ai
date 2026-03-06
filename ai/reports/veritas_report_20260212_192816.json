@@ -1,0 +1,29 @@
+{
+    "system": "Veritas X",
+    "version": "1.0.0",
+    "timestamp": "2026-02-12 19:28:16.147251",
+    "model_metadata": {
+        "core_model": "VeritasCNN v2.3",
+        "validation_accuracy": "92.3%",
+        "dataset": "FaceForensics++"
+    },
+    "subjects": {
+        "1": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 48.0
+        },
+        "2": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        },
+        "3": {
+            "verdict": "SYNTHETIC",
+            "probability_real": 0.5,
+            "avg_bpm": 0
+        }
+    },
+    "audio_analysis": null,
+    "image_analysis": null
+}

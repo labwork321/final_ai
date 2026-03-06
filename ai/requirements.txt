@@ -1,0 +1,11 @@
+opencv-python
+numpy
+scipy
+scikit-learn
+yt-dlp
+mediapipe
+ultralytics
+librosa
+soundfile
+pyaudio
+Pillow
